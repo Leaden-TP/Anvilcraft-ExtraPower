@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "anvilcraftextrapower:redstone_link"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "anvilcraftextrapower:redstone_link"
+  }
+}

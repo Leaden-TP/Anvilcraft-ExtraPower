@@ -1,6 +1,7 @@
 package com.extra.power.client.renderer.blockentity;
 
 import com.extra.power.block.blockentity.HydroelectricGeneratorBlockEntity;
+import com.extra.power.block.just_block.HydroelectricGeneratorBlock;
 import com.extra.power.init.AnvilCraftExtrapower;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -8,6 +9,7 @@ import dev.dubhe.anvilcraft.client.renderer.blockentity.PowerProducerRenderer;
 import dev.dubhe.anvilcraft.client.selection.ModelSelectionRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.Direction;
 
 public class HydroelectricGeneratorRenderer extends PowerProducerRenderer<HydroelectricGeneratorBlockEntity> {
     public static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(
@@ -22,12 +24,11 @@ public class HydroelectricGeneratorRenderer extends PowerProducerRenderer<Hydroe
         return 0.5f;
     }
 
-    /** 叶轮转速跟随发电量，转向跟随水流方向；竖直整体共用最下方发电机的旋转 */
+    /** 叶轮转速跟随发电量，转向跟随水流方向 */
     @Override
     protected float rotation(HydroelectricGeneratorBlockEntity blockEntity, float partialTick) {
-        HydroelectricGeneratorBlockEntity master = blockEntity.groupMaster();
-        return master.getRotation()
-            + master.spinDirection() * master.getServerPower()
+        return blockEntity.getRotation()
+            + blockEntity.spinDirection() * blockEntity.getServerPower()
             * HydroelectricGeneratorBlockEntity.ROTATION_PRE_POWER * partialTick;
     }
 
@@ -36,7 +37,7 @@ public class HydroelectricGeneratorRenderer extends PowerProducerRenderer<Hydroe
         return MODEL;
     }
 
-    /** 叶轮仅绕 Y 轴旋转 */
+    /** 叶轮绕方块自身的轴旋转，横放时先按轴向摆正 */
     @Override
     public void collectSelectionModels(
         HydroelectricGeneratorBlockEntity blockEntity,
@@ -46,6 +47,14 @@ public class HydroelectricGeneratorRenderer extends PowerProducerRenderer<Hydroe
     ) {
         poseStack.pushPose();
         poseStack.translate(0.5F, this.elevation(), 0.5F);
+        // 与方块模型保持一致的 X 先 Y 后顺序摆正
+        Direction.Axis axis = blockEntity.getBlockState().getValue(HydroelectricGeneratorBlock.AXIS);
+        if (axis == Direction.Axis.X) {
+            poseStack.mulPose(Axis.YP.rotationDegrees(90));
+            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+        } else if (axis == Direction.Axis.Z) {
+            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+        }
         poseStack.mulPose(Axis.YP.rotationDegrees(this.rotation(blockEntity, partialTick)));
         consumer.accept(this.getModel(), poseStack);
         poseStack.popPose();

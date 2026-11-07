@@ -29,16 +29,26 @@ import static com.extra.power.block.just_block.ElectromagnetBlock.LIT;
 
 public class ElectromagnetBlockEntity extends BlockEntity implements IPowerConsumer {
     private static final double ACCELERATION = 0.5;
+    /**
+     * 铁砧下落的最大速度（格/tick，取正值表示向下速度的绝对值）。
+     * 超过此速度后不再继续施加加速度，避免下落方块速度过快导致原版移动判定
+     * 一次性跨越多个方块、吞掉下落高度（fallDistance 计算错乱）。
+     * 原版玩家终端速度约为 3.92，这里保守取 2.0，保证移动 sweep 判定始终可靠。
+     */
+    private static final double MAX_FALL_SPEED = 2.0;
     private static final int RANGE = 25;
     private int tickCounter = 0;
     @Getter
     private PowerGrid grid;
+
     public ElectromagnetBlockEntity(BlockPos pos, BlockState state) {
         this(ModBlockEntity.ELECTROMAGNET.get(), pos, state);
     }
+
     public ElectromagnetBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
+
     public static ElectromagnetBlockEntity createBlockEntity(
             BlockEntityType<?> type,
             BlockPos pos,
@@ -46,15 +56,16 @@ public class ElectromagnetBlockEntity extends BlockEntity implements IPowerConsu
     ) {
         return new ElectromagnetBlockEntity(type, pos, blockState);
     }
-    public void tick(Level level,BlockPos pos, BlockState state, ElectromagnetBlockEntity entity) {
+
+    public void tick(Level level, BlockPos pos, BlockState state, ElectromagnetBlockEntity entity) {
         if (level == null || level.isClientSide()) return;
         this.flushState(level, pos);
         entity.tickCounter++;
 
         if (state.getValue(LIT) || state.getValue(ElectromagnetBlock.OVERLOAD)) return;
-        if (entity.tickCounter%2==0){
+        if (entity.tickCounter % 2 == 0) {
             entity.attract(state, level, pos);
-            entity.tickCounter=0;
+            entity.tickCounter = 0;
         }
         AABB area = new AABB(
                 pos.getX(), pos.getY() + 1, pos.getZ(),
@@ -76,15 +87,24 @@ public class ElectromagnetBlockEntity extends BlockEntity implements IPowerConsu
                 ElectromagnetBlockEntity::isWearingAnvilHammer);
 
         for (FallingBlockEntity falling : fallingBlocks) {
-            falling.setDeltaMovement(falling.getDeltaMovement().add(0, -ACCELERATION, 0));
+            double vy = falling.getDeltaMovement().y;
+            // vy 向下为负；-vy 即当前下落速率。达到或超过上限就不再继续加速，
+            // 交给原版重力自行收尾，避免速度过快导致落地判定出错
+            if (-vy >= MAX_FALL_SPEED) continue;
+            double newY = Math.max(vy - ACCELERATION, -MAX_FALL_SPEED);
+            falling.setDeltaMovement(
+                    falling.getDeltaMovement().x,
+                    newY,
+                    falling.getDeltaMovement().z
+            );
         }
 
         for (Player player : playersDown) {
-            player.setDeltaMovement(player.getDeltaMovement().add(0, ACCELERATION/5, 0));
+            player.setDeltaMovement(player.getDeltaMovement().add(0, ACCELERATION / 5, 0));
             player.hurtMarked = true;
         }
-        for (Player player :  playersUp) {
-            player.setDeltaMovement(player.getDeltaMovement().add(0, -ACCELERATION/5, 0));
+        for (Player player : playersUp) {
+            player.setDeltaMovement(player.getDeltaMovement().add(0, -ACCELERATION / 5, 0));
             player.hurtMarked = true;
         }
     }
@@ -99,7 +119,6 @@ public class ElectromagnetBlockEntity extends BlockEntity implements IPowerConsu
             BlockState state1 = level.getBlockState(currentPos);
 
             if (state1.is(BlockTags.ANVIL) && !state1.is(ModBlockTags.NON_MAGNETIC)) {
-                if (level.getBlockState(currentPos.below()).is(ModBlock.ELECTROMAGNET)){break ;}
                 level.destroyBlock(magnetPos.below(), true);
                 level.setBlockAndUpdate(magnetPos.below(), state1);
                 level.setBlockAndUpdate(currentPos, Blocks.AIR.defaultBlockState());
@@ -127,6 +146,7 @@ public class ElectromagnetBlockEntity extends BlockEntity implements IPowerConsu
             return;
         }
     }
+
     @Nullable
     public Level getCurrentLevel() {
         return level;
@@ -145,6 +165,7 @@ public class ElectromagnetBlockEntity extends BlockEntity implements IPowerConsu
     public void setGrid(@Nullable PowerGrid grid) {
         this.grid = grid;
     }
+
     private static boolean isWearingAnvilHammer(Player player) {
         return player.getMainHandItem().getItem() instanceof AnvilHammerItem;
     }

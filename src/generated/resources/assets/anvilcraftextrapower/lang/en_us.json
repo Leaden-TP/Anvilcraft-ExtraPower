@@ -143,7 +143,6 @@
   "block.anvilcraftextrapower.sulfur_block": "Block of Sulfur",
   "block.anvilcraftextrapower.uranium_rod": "Uranium Rod",
   "config.jade.plugin_anvilcraftextrapower.nuclear_collector": "Nuclear Collector",
-  "creativetab.anvilcraftextrapower.main": "AnvilCraft：Extra Power",
   "death.attack.nuclear_explosion": "%1$s was reduced to anvilon in the flash",
   "death.attack.nuclear_explosion.player": "%1$s was reduced to anvilon in the flash",
   "entity.anvilcraftextrapower.technical_arrow": "Technical Arrow",

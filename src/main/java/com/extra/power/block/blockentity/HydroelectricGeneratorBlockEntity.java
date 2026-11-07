@@ -30,13 +30,17 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
     public static final int CYCLE = 40;
     /** 每单位实际电量的转速 */
     public static final float ROTATION_PRE_POWER = 0.05f;
-    /** 3x3 环形八格偏移（顺时针，自西北角起） */
-    private static final int[][] RING = {{-1, -1}, {0, -1}, {1, -1}, {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}};
+    /** 3x3 环形八格在环面内的坐标（顺时针，0 号为 +b 方向那格） */
+    private static final int[][] RING = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
     /** 四个面各自的三格，角落格与相邻面共用 */
-    private static final int[][] FACE_CELLS = {{0, 1, 2}, {2, 3, 4}, {4, 5, 6}, {6, 7, 0}};
+    private static final int[][] FACE_CELLS = {{7, 0, 1}, {1, 2, 3}, {3, 4, 5}, {5, 6, 7}};
     /** 四个面紧邻发电机的正交邻格 */
-    private static final int[] FACE_MID = {1, 3, 5, 7};
-    private static final Direction[] FACE_DIRS = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+    private static final int[] FACE_MID = {0, 2, 4, 6};
+    /** 各面顺时针切向在环面内的坐标，由径向 (a, b) 旋转得到 (b, -a) */
+    private static final int[][] FACE_TANGENT = {{1, 0}, {0, -1}, {-1, 0}, {0, 1}};
+    /** 各轴向下环面的两个基向量，满足 e1 × e2 = 轴向（下标为 Axis 序号） */
+    private static final int[][] AXIS_E1 = {{0, 1, 0}, {1, 0, 0}, {1, 0, 0}};
+    private static final int[][] AXIS_E2 = {{0, 0, 1}, {0, 0, -1}, {0, 1, 0}};
     /** 原版潮涌核心的框架分档阈值 */
     private static final int FRAMES_FULL = 42;
     private static final int FRAMES_MID = 28;
@@ -105,8 +109,6 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
     }
 
     public void clientTick() {
-        // 只有整体最下方的发电机累加旋转，其余成员渲染时取它的值
-        if (this.groupMaster() != this) return;
         this.rotation += this.spinDirection() * this.getServerPower() * ROTATION_PRE_POWER;
     }
 
@@ -163,18 +165,6 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
         if (this.grid != null) this.grid.markChanged();
     }
 
-    /** 整体最下方的发电机，找不到时返回自身 */
-    public HydroelectricGeneratorBlockEntity groupMaster() {
-        Level level = this.level;
-        if (level == null) return this;
-        BlockPos.MutableBlockPos mpos = this.worldPosition.mutable();
-        HydroelectricGeneratorBlockEntity master = this;
-        while (level.getBlockState(mpos.move(0, -1, 0)).getBlock() instanceof HydroelectricGeneratorBlock) {
-            if (level.getBlockEntity(mpos) instanceof HydroelectricGeneratorBlockEntity be) master = be;
-        }
-        return master;
-    }
-
     /** 每 tick 采样 3*3 液面高度并与上一 tick 比较 */
     private void sample(Level level) {
         BlockPos.MutableBlockPos mpos = new BlockPos.MutableBlockPos();
@@ -183,8 +173,20 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
         boolean[] flowing = new boolean[8];
         FluidState[] fluids = new FluidState[8];
         float divisor = Math.max(1, CONFIG.hydroelectricGenerator.densityDivisor);
+        // 横放时环面垂直于叶轮轴，用该轴的两个基向量算出八格的世界偏移
+        Direction.Axis axis = this.getBlockState().getValue(HydroelectricGeneratorBlock.AXIS);
+        int[] e1 = AXIS_E1[axis.ordinal()];
+        int[] e2 = AXIS_E2[axis.ordinal()];
+        int[][] offsets = new int[8][3];
         for (int i = 0; i < 8; i++) {
-            mpos.setWithOffset(this.worldPosition, RING[i][0], 0, RING[i][1]);
+            int a = RING[i][0];
+            int b = RING[i][1];
+            offsets[i][0] = e1[0] * a + e2[0] * b;
+            offsets[i][1] = e1[1] * a + e2[1] * b;
+            offsets[i][2] = e1[2] * a + e2[2] * b;
+        }
+        for (int i = 0; i < 8; i++) {
+            mpos.setWithOffset(this.worldPosition, offsets[i][0], offsets[i][1], offsets[i][2]);
             FluidState fluid = level.getFluidState(mpos);
             fluids[i] = fluid;
             if (fluid.hasProperty(FlowingFluid.LEVEL)) {
@@ -206,11 +208,13 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
             }
             int mid = FACE_MID[f];
             if (!flowing[mid]) continue;
-            mpos.setWithOffset(this.worldPosition, RING[mid][0], 0, RING[mid][1]);
+            mpos.setWithOffset(this.worldPosition, offsets[mid][0], offsets[mid][1], offsets[mid][2]);
             Vec3 flow = fluids[mid].getFlow(level, mpos);
-            Direction dir = FACE_DIRS[f];
-            // 面的顺时针切向：北->东->南->西
-            double dot = flow.x * -dir.getStepZ() + flow.z * dir.getStepX();
+            // 面的顺时针切向在环面内为 (b, -a)，换算回世界方向
+            int[] tangent = FACE_TANGENT[f];
+            double dot = flow.x * (e1[0] * tangent[0] + e2[0] * tangent[1])
+                + flow.y * (e1[1] * tangent[0] + e2[1] * tangent[1])
+                + flow.z * (e1[2] * tangent[0] + e2[2] * tangent[1]);
             if (dot > 1.0E-4) votes |= 1;
             else if (dot < -1.0E-4) votes |= 2;
         }

@@ -9,30 +9,28 @@ items:
   - anvilcraftextrapower:burning_magnesium_block
 ---
 
+# 燃烧的方块
 
-# 燃烧的煤炭块
-
+<row halign="center">
 <item id="anvilcraftextrapower:burning_coal_block"/>
+<item id="anvilcraftextrapower:burning_magnesium_block"/>
+</row>
 
-- 在<ref item="anvilcraft:heat_collector"/>的发电范围中，燃烧的煤炭块会产生与红热方块相同的电能。
-- 在上方放置可加热的方块，可以使它被加热至红热。
-- 燃烧的煤炭块会在燃烧8分钟后自动熄灭，化为<ref item="anvilcraftextrapower:ashes_block"/>。
+- 两种方块都会在燃烧 8 分钟后自动熄灭。
+
+| 项目 | 燃烧的煤炭块 | 燃烧的镁块 |
+|----|---------|--------|
+| 在<ref item="anvilcraft:heat_collector"/>发电范围中 | 产生与红热方块相同的电能 | 产生与白炽方块相同的电能 |
+| 加热上方可加热的方块至 | 红热 | 白炽 |
+| 熄灭后化为 | <ref item="anvilcraftextrapower:ashes_block"/> | <ref item="anvilcraftextrapower:magnesium_oxide_block"/> |
+| 特殊 | — | 如果上方为<ref item="anvilcraft:overheated_ember_metal_block"/>，则保持该方块的超温状态 |
 
 # 合成
 
 <recipe id="anvilcraftextrapower:burning_coal_block"/>
 
-# 燃烧的镁块
+- 燃烧的镁块由<ref item="anvilcraftextrapower:magnesium_block"/>点燃生成。
 
-<item id="anvilcraftextrapower:burning_magnesium_block"/>
+# 特性
 
-
-- 在<ref item="anvilcraft:heat_collector"/>的发电范围中，燃烧的镁块会产生与白炽方块相同的电能。
-- 在上方放置可加热的方块，可以使它被加热至白炽。
-- 燃烧的镁块会在燃烧8分钟后自动熄灭，化为<ref item="anvilcraftextrapower:magnesium_oxide_block"/>。
-- 如果上方为<ref item="anvilcraft:overheated_ember_metal_block"/>则保持该方块的超温状态。
 - <ref item="anvilcraftextrapower:magnesium_oxide_block"/>难以被挖动，但易被爆炸破坏。
-
-# 合成
-
-- 由<ref item="anvilcraftextrapower:magnesium_block"/>点燃生成

@@ -169,7 +169,7 @@ public class ModBlock {
                         .pattern(" V ")
                         .pattern(" C ")
                         .define('A', Items.DAYLIGHT_DETECTOR)
-                        .define('V', ModItems.CIRCUIT_BOARD)
+                        .define('V', ModItems.PROCESSOR)
                         .define('C', ModItemTags.IRON_PLATES)
                         .unlockedBy("hasbar", AnvilCraftDatagen.has(ModItems.CIRCUIT_BOARD))
                         .unlockedBy("hasday", AnvilCraftDatagen.has(Items.DAYLIGHT_DETECTOR))
