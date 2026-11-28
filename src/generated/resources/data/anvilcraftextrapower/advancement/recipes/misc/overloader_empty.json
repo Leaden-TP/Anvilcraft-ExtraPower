@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "anvilcraftextrapower:overloader_empty"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "hasitema": {
+      "conditions": {
+        "items": [
+          {
+            "items": "anvilcraft:capacitor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hasiteml": {
+      "conditions": {
+        "items": [
+          {
+            "items": "anvilcraft:void_matter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hasitemr": {
+      "conditions": {
+        "items": [
+          {
+            "items": "anvilcraft:circuit_board"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "hasiteml",
+      "hasitemr",
+      "hasitema"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "anvilcraftextrapower:overloader_empty"
+    ]
+  }
+}

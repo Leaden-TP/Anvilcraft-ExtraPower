@@ -104,7 +104,7 @@ public class ModItemTabContents {
         output.accept(ModBlock.MAGNESIUM_BLOCK);
         output.accept(ModItems.SULFUR);
         output.accept(ModBlock.SULFUR_BLOCK);
-        output.accept(ModItems.SULFURIC_ACID);
+        output.accept(ModItems.ACID);
     }
 
     private static void addWeapons(CreativeModeTab.Output output) {
@@ -128,8 +128,9 @@ public class ModItemTabContents {
         output.accept(ModBlock.FLASHING_POTATO_BATTERY);
         output.accept(ModItems.LEAD_ACID_BATTERY);
         output.accept(ModItems.LEAD_ACID_BATTERY_EMPTY);
-        output.accept(ModItems.MULTIPHASE_CAPACITOR);
-        output.accept(ModItems.MULTIPHASE_CAPACITOR_EMPTY);
+        output.accept(ModItems.COPPER_ZINC_BATTERY);
+        output.accept(ModItems.OVERLOADER);
+        output.accept(ModItems.OVERLOADER_EMPTY);
     }
 
     private static void addsign(CreativeModeTab.Output output) {

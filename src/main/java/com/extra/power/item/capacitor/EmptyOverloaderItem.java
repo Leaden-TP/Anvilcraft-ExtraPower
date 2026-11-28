@@ -5,13 +5,13 @@ import dev.dubhe.anvilcraft.api.item.IEmptyCapacitor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class EmptyMultiphaseCapacitorItem extends Item implements IEmptyCapacitor {
-    public EmptyMultiphaseCapacitorItem(Properties properties) {
+public class EmptyOverloaderItem extends Item implements IEmptyCapacitor {
+    public EmptyOverloaderItem(Properties properties) {
         super(properties);
     }
 
     @Override
     public ItemStack getFull(ItemStack input) {
-        return ModItems.MULTIPHASE_CAPACITOR.asStack(1);
+        return ModItems.OVERLOADER.asStack(1);
     }
 }

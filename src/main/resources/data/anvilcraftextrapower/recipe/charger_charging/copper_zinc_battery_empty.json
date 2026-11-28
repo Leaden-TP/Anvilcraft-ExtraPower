@@ -1,0 +1,12 @@
+{
+  "type": "anvilcraft:charger_charging",
+  "ingredient": {
+    "item": "anvilcraftextrapower:copper_zinc_battery"
+  },
+  "power": -64,
+  "result": {
+  "count": 1,
+  "id": "minecraft:glass_bottle"
+  },
+"time": 1200
+}

@@ -1,13 +1,16 @@
 ---
 navigation:
-    title: "§4More Batteries"
-    icon: "anvilcraftextrapower:multiphase_capacitor"
-    parent: anvilcraft_guideme:capacitor_theme.md
+  title: "§4More Batteries"
+  icon: "anvilcraftextrapower:multiphase_capacitor"
+  parent: anvilcraft_guideme:capacitor_theme.md
 items:
-    - anvilcraftextrapower:lead_acid_battery
-    - anvilcraftextrapower:multiphase_capacitor
-    - anvilcraftextrapower:potato_battery
-    - anvilcraftextrapower:flashing_potato_battery
+  - anvilcraftextrapower:lead_acid_battery
+  - anvilcraftextrapower:multiphase_capacitor
+  - anvilcraftextrapower:potato_battery
+  - anvilcraftextrapower:flashing_potato_battery
+  - anvilcraftextrapower:copper_zinc_battery
+  - anvilcraftextrapower:overloader
+  - anvilcraftextrapower:overloader_empty
 ---
 
 # Lead-acid Battery
@@ -19,17 +22,6 @@ items:
 ## Crafting
 
 <recipe id="anvilcraftextrapower:lead_acid_battery_empty"/>
-
-# Multiphase Capacitor
-
-<item id="anvilcraftextrapower:multiphase_capacitor"/>
-
-- The Multiphase Capacitor is a special capacitor that can consume multiphase matter to produce energy.
-
-## Crafting
-
-<recipe id="anvilcraftextrapower:multiphase_capacitor"/>
-<recipe id="anvilcraftextrapower:multiphase_capacitor_empty"/>
 
 # Potato Battery
 
@@ -50,3 +42,24 @@ items:
 ## Crafting
 
 - Created when a potato battery is struck by lightning
+
+# Copper-zinc Battery
+
+<item id="anvilcraftextrapower:copper_zinc_battery"/>
+
+- The Copper-zinc Battery skips the charging hassle and works as a drop-in replacement for the capacitor. It is crafted from acid and copper/zinc plates.
+
+## Crafting
+
+<recipe id="anvilcraftextrapower:copper_zinc_battery"/>
+
+# Overloader
+
+<item id="anvilcraftextrapower:overloader"/>
+
+- The Overloader works as a capacitor, but its main purpose is to reduce the cooldowns of items held in the main and off hands.
+
+## Crafting
+
+<recipe id="anvilcraftextrapower:overloader_empty"/>
+<recipe id="anvilcraftextrapower:charger_charging/overloader"/>

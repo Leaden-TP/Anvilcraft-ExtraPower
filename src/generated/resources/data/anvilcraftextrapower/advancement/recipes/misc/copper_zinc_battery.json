@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "anvilcraftextrapower:copper_zinc_battery"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "hasitema": {
+      "conditions": {
+        "items": [
+          {
+            "items": "anvilcraftextrapower:acid"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hasiteml": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/zinc"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hasitemr": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "hasiteml",
+      "hasitemr",
+      "hasitema"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "anvilcraftextrapower:copper_zinc_battery"
+    ]
+  }
+}

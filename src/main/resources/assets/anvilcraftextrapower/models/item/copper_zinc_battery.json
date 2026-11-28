@@ -1,0 +1,112 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "anvilcraftextrapower:item/copper_zinc_battery",
+		"1": "anvilcraftextrapower:item/copper_zinc_battery_inside",
+		"particle": "anvilcraftextrapower:item/copper_zinc_battery"
+	},
+	"elements": [
+		{
+			"from": [1, 0, 4.5],
+			"to": [3, 8, 11.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 0.5]},
+			"faces": {
+				"north": {"uv": [6, 0, 8, 8], "texture": "#0"},
+				"east": {"uv": [0, 0, 7, 8], "texture": "#0"},
+				"south": {"uv": [6, 0, 8, 8], "texture": "#0"},
+				"west": {"uv": [0, 0, 7, 8], "texture": "#0"},
+				"up": {"uv": [6, 1, 8, 8], "texture": "#0"},
+				"down": {"uv": [6, 0, 8, 7], "texture": "#0"}
+			}
+		},
+		{
+			"from": [13, 0, 4.5],
+			"to": [15, 8, 11.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 0.5]},
+			"faces": {
+				"north": {"uv": [14, 0, 16, 8], "texture": "#0"},
+				"east": {"uv": [8, 0, 15, 8], "texture": "#0"},
+				"south": {"uv": [14, 0, 16, 8], "texture": "#0"},
+				"west": {"uv": [8, 0, 15, 8], "texture": "#0"},
+				"up": {"uv": [14, 0, 16, 7], "texture": "#0"},
+				"down": {"uv": [14, 0, 16, 7], "texture": "#0"}
+			}
+		},
+		{
+			"from": [3, 0, 5],
+			"to": [13, 6, 11],
+			"faces": {
+				"north": {"uv": [0, 8, 10, 14], "texture": "#0"},
+				"east": {"uv": [0, 0, 6, 6], "texture": "#missing"},
+				"south": {"uv": [0, 8, 10, 14], "texture": "#0"},
+				"west": {"uv": [0, 0, 6, 6], "texture": "#missing"},
+				"up": {"uv": [0, 8, 10, 14], "texture": "#0"},
+				"down": {"uv": [0, 8, 10, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cube_outline",
+			"from": [13, 5.9, 10.9],
+			"to": [3, 0.1, 5.1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.1, -0.2, -0.2]},
+			"faces": {
+				"north": {"uv": [0, 8, 10, 14], "rotation": 180, "texture": "#0"},
+				"south": {"uv": [0, 8, 10, 14], "rotation": 180, "texture": "#0"},
+				"up": {"uv": [0, 8, 10, 14], "rotation": 180, "texture": "#0"},
+				"down": {"uv": [0, 8, 10, 14], "rotation": 180, "texture": "#0"}
+			}
+		},
+		{
+			"from": [3, 0.5, 5.5],
+			"to": [13, 5.5, 10.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 0.5]},
+			"faces": {
+				"north": {"uv": [0, 11, 10, 16], "texture": "#1"},
+				"east": {"uv": [10, 0, 15, 5], "texture": "#1"},
+				"south": {"uv": [0, 11, 10, 16], "texture": "#1"},
+				"west": {"uv": [10, 0, 15, 5], "texture": "#1"},
+				"up": {"uv": [0, 6, 10, 11], "texture": "#1"},
+				"down": {"uv": [0, 0, 10, 5], "texture": "#1"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [0, 3, 1],
+			"scale": [0.55, 0.55, 0.55]
+		},
+		"thirdperson_lefthand": {
+			"translation": [0, 3, 1],
+			"scale": [0.55, 0.55, 0.55]
+		},
+		"firstperson_righthand": {
+			"rotation": [-180, 79.25, -180],
+			"translation": [1.5, 5.5, -0.75],
+			"scale": [0.7, 0.7, 0.7]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-180, 79.25, -180],
+			"translation": [1.5, 5.5, -0.75],
+			"scale": [0.7, 0.7, 0.7]
+		},
+		"ground": {
+			"translation": [0, 2, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [30, -135, 0],
+			"scale": [0.625, 0.625, 0.625]
+		},
+		"head": {
+			"rotation": [0, -180, 0],
+			"translation": [0, 9.25, 4.5]
+		},
+		"fixed": {
+			"rotation": [0, -180, 0]
+		},
+		"on_shelf": {
+			"rotation": [0, -180, 0]
+		}
+	}
+}

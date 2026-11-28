@@ -2,12 +2,15 @@ package com.extra.power.init;
 
 import com.extra.power.init.data.ModItemTags;
 import com.extra.power.item.AutomaticCrossbowItem;
+import com.extra.power.item.capacitor.CopperZincBatteryItem;
 import com.extra.power.item.capacitor.EmptyLeadacidBatteryItem;
+import com.extra.power.item.capacitor.EmptyOverloaderItem;
 import com.extra.power.item.capacitor.LeadacidBatteryItem;
-import com.extra.power.item.capacitor.MultiphaseCapacitorItem;
+import com.extra.power.item.capacitor.OverloaderItem;
 import dev.anvilcraft.lib.v2.registrum.util.entry.ItemEntry;
 import dev.dubhe.anvilcraft.data.AnvilCraftDatagen;
 import dev.dubhe.anvilcraft.init.block.ModBlocks;
+import dev.dubhe.anvilcraft.recipe.ChargerChargingRecipe;
 import dev.dubhe.anvilcraft.util.DataGenUtil;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
@@ -78,8 +81,8 @@ public class ModItems {
             .lang("Magnesium Oxide")
             .register();
 
-    public static final ItemEntry<Item> SULFURIC_ACID = REGISTRATE.item("sulfuric_acid", Item::new)
-            .lang("Sulfuric Acid")
+    public static final ItemEntry<Item> ACID = REGISTRATE.item("acid", Item::new)
+            .lang("Acid Bottle")
             .register();
 
     // 电池
@@ -98,46 +101,62 @@ public class ModItems {
                         .pattern("A A")
                         .pattern("RBR")
                         .define('A', dev.dubhe.anvilcraft.init.item.ModItemTags.LEAD_INGOTS)
-                        .define('B', ModItems.SULFURIC_ACID)
+                        .define('B', ModItems.ACID)
                         .define('R', dev.dubhe.anvilcraft.init.item.ModItems.ROYAL_STEEL_INGOT)
                         .group(ctx.getId().toString())
-                        .unlockedBy("hasiteml", AnvilCraftDatagen.has(ModItems.SULFURIC_ACID))
+                        .unlockedBy("hasiteml", AnvilCraftDatagen.has(ModItems.ACID))
                         .unlockedBy("hasitemr", AnvilCraftDatagen.has(dev.dubhe.anvilcraft.init.item.ModItems.ROYAL_STEEL_INGOT))
                         .save(provider);
             })
             .model(DataGenUtil::noExtraModelOrState)
             .register();
-
-    public static final ItemEntry<MultiphaseCapacitorItem> MULTIPHASE_CAPACITOR_EMPTY = REGISTRATE.item("multiphase_capacitor_empty", MultiphaseCapacitorItem::new)
-            .lang("Multiphase Capacitor Empty")
+    public static final ItemEntry<CopperZincBatteryItem> COPPER_ZINC_BATTERY = REGISTRATE.item("copper_zinc_battery", CopperZincBatteryItem::new)
+            .lang("Copper-zinc Battery")
             .tag(ModItemTags.CAPACITOR)
             .recipe((ctx, provider) -> {
-                ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
-                        .pattern("P")
-                        .pattern("M")
-                        .pattern("P")
-                        .define('M', dev.dubhe.anvilcraft.init.item.ModItems.MULTIPHASE_MATTER)
-                        .define('P', dev.dubhe.anvilcraft.init.item.ModItemTags.LEAD_PLATES)
+                ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ctx.get(), 3)
+                        .requires(dev.dubhe.anvilcraft.init.item.ModItemTags.ZINC_PLATES)
+                        .requires(dev.dubhe.anvilcraft.init.item.ModItemTags.COPPER_PLATES)
+                        .requires(ModItems.ACID, 3)
                         .group(ctx.getId().toString())
-                        .unlockedBy("hasitemm", AnvilCraftDatagen.has(dev.dubhe.anvilcraft.init.item.ModItems.MULTIPHASE_MATTER))
+                        .unlockedBy("hasiteml", AnvilCraftDatagen.has(dev.dubhe.anvilcraft.init.item.ModItemTags.ZINC_PLATES))
+                        .unlockedBy("hasitemr", AnvilCraftDatagen.has(dev.dubhe.anvilcraft.init.item.ModItemTags.COPPER_PLATES))
+                        .unlockedBy("hasitema", AnvilCraftDatagen.has(ModItems.ACID))
                         .save(provider);
             })
             .model(DataGenUtil::noExtraModelOrState)
             .register();
 
-    public static final ItemEntry<MultiphaseCapacitorItem> MULTIPHASE_CAPACITOR = REGISTRATE.item("multiphase_capacitor", MultiphaseCapacitorItem::new)
-            .lang("Multiphase Capacitor")
+    public static final ItemEntry<OverloaderItem> OVERLOADER = REGISTRATE.item("overloader", OverloaderItem::new)
+            .lang("Overloader")
             .tag(ModItemTags.CAPACITOR)
+            .recipe((ctx, provider) -> ChargerChargingRecipe.builder()
+                    .requires(ModItems.OVERLOADER_EMPTY)
+                    .result(ctx.get())
+                    .power(-1000)
+                    .time(20 * 30)
+                    .unlockedBy("hasitem", AnvilCraftDatagen.has(ModItems.OVERLOADER_EMPTY))
+                    .save(provider, AnvilCraftExtrapower.of("charger_charging/overloader")))
+            .model(DataGenUtil::noExtraModelOrState)
+            .register();
+
+    public static final ItemEntry<EmptyOverloaderItem> OVERLOADER_EMPTY = REGISTRATE.item("overloader_empty", EmptyOverloaderItem::new)
+            .lang("Overloader Empty")
+            .tag(ModItemTags.CAPACITOR)
+            .model(DataGenUtil::noExtraModelOrState)
             .recipe((ctx, provider) -> {
                 ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ctx.get(), 1)
-                        .requires(ModItems.MULTIPHASE_CAPACITOR_EMPTY)
-                        .requires(ModBlocks.MULTIPHASE_MATTER_BLOCK)
+                        .requires(dev.dubhe.anvilcraft.init.item.ModItems.VOID_MATTER, 1)
+                        .requires(dev.dubhe.anvilcraft.init.item.ModItems.CIRCUIT_BOARD, 1)
+                        .requires(dev.dubhe.anvilcraft.init.item.ModItems.CAPACITOR, 1)
                         .group(ctx.getId().toString())
-                        .unlockedBy("hasitemm", AnvilCraftDatagen.has(ModItems.MULTIPHASE_CAPACITOR_EMPTY))
+                        .unlockedBy("hasiteml", AnvilCraftDatagen.has(dev.dubhe.anvilcraft.init.item.ModItems.VOID_MATTER))
+                        .unlockedBy("hasitemr", AnvilCraftDatagen.has(dev.dubhe.anvilcraft.init.item.ModItems.CIRCUIT_BOARD))
+                        .unlockedBy("hasitema", AnvilCraftDatagen.has(dev.dubhe.anvilcraft.init.item.ModItems.CAPACITOR))
                         .save(provider);
             })
-            .model(DataGenUtil::noExtraModelOrState)
             .register();
+
     public static final ItemEntry<AutomaticCrossbowItem> AUTOMATIC_CROSSBOW = REGISTRATE.item("automatic_crossbow", AutomaticCrossbowItem::new)
             .lang("Automatic Crossbow")
             .properties(properties -> properties.stacksTo(1))

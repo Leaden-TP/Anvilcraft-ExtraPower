@@ -1,0 +1,12 @@
+{
+  "type": "anvilcraft:charger_charging",
+  "ingredient": {
+    "item": "anvilcraftextrapower:overloader_empty"
+  },
+  "power": -1000,
+  "result": {
+    "count": 1,
+    "id": "anvilcraftextrapower:overloader"
+  },
+  "time": 600
+}

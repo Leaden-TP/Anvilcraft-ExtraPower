@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "anvilcraftextrapower:multiphase_capacitor"
+        "recipe": "anvilcraftextrapower:charger_charging/overloader"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "hasitemm": {
+    "hasitem": {
       "conditions": {
         "items": [
           {
-            "items": "anvilcraftextrapower:multiphase_capacitor_empty"
+            "items": "anvilcraftextrapower:overloader_empty"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "hasitemm"
+      "hasitem"
     ]
   ],
   "rewards": {
     "recipes": [
-      "anvilcraftextrapower:multiphase_capacitor"
+      "anvilcraftextrapower:charger_charging/overloader"
     ]
   }
 }

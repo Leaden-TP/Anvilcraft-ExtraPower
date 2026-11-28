@@ -90,9 +90,13 @@ public class ModServerConfig {
         @BoundedDiscrete(min = 1, max = 1000)
         public int densityDivisor = 1000;
 
-        @Comment("Power ramp speed per tick when the output changes")
+        @Comment("Power cap at water density; scales up with denser fluids, highest density wins")
+        @BoundedDiscrete(min = 0, max = 128000000)
+        public int maxPower = 32;
+
+        @Comment("Power ramp per power-grid interval when the output changes")
         @BoundedDiscrete(min = 1, max = 100000)
-        public int powerRampPerTick = 1;
+        public int powerRampPerGridTick = 1;
 
         @Comment("Power multiplier for a nearby active conduit with 16-27 frames")
         @BoundedDiscrete(min = 1, max = 100)

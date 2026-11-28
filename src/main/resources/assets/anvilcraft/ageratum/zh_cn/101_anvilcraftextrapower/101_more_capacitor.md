@@ -8,6 +8,9 @@ items:
     - anvilcraftextrapower:multiphase_capacitor
     - anvilcraftextrapower:potato_battery
     - anvilcraftextrapower:flashing_potato_battery
+    - anvilcraftextrapower:copper_zinc_battery
+    - anvilcraftextrapower:overloader
+    - anvilcraftextrapower:overloader_empty
 ---
 
 # 铅酸电池
@@ -19,17 +22,6 @@ items:
 ## 合成
 
 <recipe id="anvilcraftextrapower:lead_acid_battery_empty"/>
-
-# 多相电容器
-
-<item id="anvilcraftextrapower:multiphase_capacitor"/>
-
-- 多相电容器是一种特殊的电容器，它可以消耗多相物质来产生电能。
-
-## 合成
-
-<recipe id="anvilcraftextrapower:multiphase_capacitor"/>
-<recipe id="anvilcraftextrapower:multiphase_capacitor_empty"/>
 
 # 土豆电池
 
@@ -50,3 +42,22 @@ items:
 ## 合成
 
 - 由土豆电池被闪电击中而产生
+# 铜锌电池
+
+<item id="anvilcraftextrapower:copper_zinc_battery"/>
+
+- 铜锌电池可以免去充电的烦恼直接平替电容器，通过酸液与铜/锌板合成。
+
+## 合成
+
+<recipe id="anvilcraftextrapower:copper_zinc_battery"/>
+# 过载器
+
+<item id="anvilcraftextrapower:overloader"/>
+
+- 过载器可以作为电容器，但它更大的作用是削减主副手物品的冷却。
+
+## 合成
+
+<recipe id="anvilcraftextrapower:overloader_empty"/>
+<recipe id="anvilcraftextrapower:overloader"/>

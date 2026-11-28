@@ -27,7 +27,7 @@ import static com.extra.power.init.AnvilCraftExtrapower.CONFIG;
 /** 水轮发电机：通过比较水平 3*3 液面高度变化发电 */
 public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IPowerProducer, IHasAffectRange {
     /** 一个发电周期 2 秒 */
-    public static final int CYCLE = 40;
+    public static final int CYCLE = 20;
     /** 每单位实际电量的转速 */
     public static final float ROTATION_PRE_POWER = 0.05f;
     /** 3x3 环形八格在环面内的坐标（顺时针，0 号为 +b 方向那格） */
@@ -47,6 +47,8 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
     private static final int FRAMES_MIN = 16;
     /** 潮涌核心最大影响范围，作为搜索半径 */
     private static final int CONDUIT_SEARCH = 96;
+    /** 水的密度系数，即发电量上限的基准 */
+    private static final float WATER_DENSITY_FACTOR = 1.0F;
 
     private final int[] lastLevel = new int[8];
     /** 各格最后已知的液体密度系数，用于液面降到空时仍能计入减少的水量 */
@@ -58,10 +60,13 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
     private int targetPower = 0;
     /** 本周期内四个面的转向投票：1 顺时针、2 逆时针、3 两者都有 */
     private int cycleVotes = 0;
-    /** 周期末本次检测的面数、变化量之和与转向投票 */
+    /** 本周期内在场流体的最高密度系数，用于决定发电量上限，水为 1 */
+    private float cycleMaxDensity = WATER_DENSITY_FACTOR;
+    /** 周期末本次检测的面数、变化量之和、转向投票与最高密度系数 */
     private int evalFaces = 0;
     private float evalChange = 0;
     private int evalVotes = 0;
+    private float evalMaxDensity = WATER_DENSITY_FACTOR;
     /** 缓存的强化潮涌核心位置，失效时才重新搜索附近区块 */
     @Nullable
     private BlockPos cachedConduit = null;
@@ -121,7 +126,7 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
         long phase = level.getGameTime() % CYCLE;
         if (phase == 0) this.evaluateCycle();
         else if (phase == 1) this.applyCycle(level);
-        this.rampPower();
+        this.rampPower(level);
     }
 
     /** 周期末快照本次检测结果，供整体统一判定 */
@@ -137,26 +142,37 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
         this.evalFaces = faces;
         this.evalChange = change;
         this.evalVotes = this.cycleVotes;
+        this.evalMaxDensity = this.cycleMaxDensity;
         this.cycleVotes = 0;
+        this.cycleMaxDensity = WATER_DENSITY_FACTOR;
     }
 
-    /** 应用本次结算：按有流动水的面数给基本发电量，变化量取绝对值叠加 */
+    /** 应用本次结算：按有流动水的面数给基本发电量，变化量取绝对值叠加，最后按密度封顶 */
     private void applyCycle(Level level) {
         int newPower = 0;
         if (this.evalVotes != 3) {
             long raw = Math.round(this.evalFaces * (double) CONFIG.hydroelectricGenerator.basePower
                 + this.evalChange * CONFIG.hydroelectricGenerator.levelChangeCoefficient);
             long total = raw * this.conduitMultiplier(level);
-            newPower = (int) Math.clamp(total, 0L, Integer.MAX_VALUE);
+            newPower = (int) Math.clamp(total, 0L, this.powerCap()+ this.powerCap()*(this.conduitMultiplier(level)-1)*0.5);
         }
         this.syncClockwise(level);
         this.targetPower = newPower;
     }
 
-    /** 发电量变化时由原发电量按每 tick 固定幅度线性过渡到目标值 */
-    private void rampPower() {
+    /** 发电量上限：以水为基准，按在场流体的最高密度系数放大 */
+    private long powerCap() {
+        return Math.clamp(
+            Math.round(CONFIG.hydroelectricGenerator.maxPower * (double) this.evalMaxDensity),
+            0L, Integer.MAX_VALUE);
+    }
+
+    /** 发电量变化时由原发电量按每个电网刻固定幅度线性过渡到目标值 */
+    private void rampPower(Level level) {
+        // 电网每 gridInterval 刻才采样一次，过渡按同一节奏推进才看得出来
+        if (level.getGameTime() % PowerGrid.gridInterval() != 0) return;
         if (this.power == this.targetPower) return;
-        int rate = Math.max(1, CONFIG.hydroelectricGenerator.powerRampPerTick);
+        int rate = Math.max(1, CONFIG.hydroelectricGenerator.powerRampPerGridTick);
         if (this.power < this.targetPower) {
             this.power = (int) Math.min((long) this.power + rate, this.targetPower);
         } else {
@@ -192,7 +208,10 @@ public class HydroelectricGeneratorBlockEntity extends BlockEntity implements IP
             if (fluid.hasProperty(FlowingFluid.LEVEL)) {
                 levels[i] = fluid.getValue(FlowingFluid.LEVEL);
                 flowing[i] = !fluid.isSource();
-                this.lastDensity[i] = fluid.getFluidType().getDensity() / divisor;
+                float factor = fluid.getFluidType().getDensity() / divisor;
+                this.lastDensity[i] = factor;
+                // 多种流体同时在场时按最高密度放宽上限
+                this.cycleMaxDensity = Math.max(this.cycleMaxDensity, factor);
             }
             // 液面降到空时沿用该格最后已知的密度，否则减少的水量会被乘成 0
             densities[i] = this.lastDensity[i];

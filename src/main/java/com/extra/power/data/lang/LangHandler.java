@@ -85,5 +85,19 @@ public class LangHandler {
                 "message.anvilcraftextrapower.stress_generator.missing_create",
                 "Install the Create mod to place and use the stress generator"
         );
+
+        // 过载器（Overloader）
+        provider.add(
+                "tooltip.anvilcraftextrapower.overloader.cooldown_reduction",
+                "Reduces item cooldown when charged"
+        );
+        provider.add(
+                "tooltip.anvilcraftextrapower.overloader.cooldown_reduction.desc",
+                "If a held item's cooldown exceeds %ss, it is reduced to %ss "
+        );
+        provider.add(
+                "tooltip.anvilcraftextrapower.overloader.hold_shift",
+                "Hold [Shift] for details"
+        );
     }
 }

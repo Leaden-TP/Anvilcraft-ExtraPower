@@ -1,7 +1,7 @@
 ---
 navigation:
     title: "额外电力:储存电力"
-    icon: "anvilcraftextrapower:multiphase_capacitor"
+    icon: "anvilcraftextrapower:copper_zinc_battery"
     position: 101
 ---
 
