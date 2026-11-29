@@ -16,11 +16,10 @@ items:
 
 # Crafting
 
-<recipe id="anvilcraftextrapower:solar_panel_from_sunflower"/>
 <recipe id="anvilcraftextrapower:solar_panel_from_circuit_board"/>
 
-# Function
+# Mechanics
 
 - The Solar Panel produces energy in sunlight; the amount of power depends on the intensity of the sunlight.
 - The Solar Panel performs a line-of-sight check (32 blocks) to determine whether it is exposed to the sun.
-- When the Solar Panel is folded shut, it cannot be reached by sunlight, so it produces no energy.
+- When the Solar Panel is folded shut, it cannot be exposed to the sun, so it produces no energy.

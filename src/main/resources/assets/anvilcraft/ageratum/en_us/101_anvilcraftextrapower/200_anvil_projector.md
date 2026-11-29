@@ -12,15 +12,16 @@ items:
 
 <item id="anvilcraftextrapower:anvil_projector"/>
 
-- The Anvil Projector is well suited for anvil processing over a large area.
+- The Anvil Projector is well suited for large-area anvil processing.
 
 # Crafting
 
 <recipe id="anvilcraftextrapower:anvil_projector"/>
 
-# Function
+# Mechanics
 
-- When struck by an anvil, it produces a falling anvil phantom with a fall height of −1 (in plain words: you cannot activate it with spectral anvils, and an anvil must be dropped on it from more than 1 block up).
-- The appearance of the anvil phantom is determined by the block behind the projector (the back texture has a small "×"). If the block is air or is not suitable for projection, an ordinary spectral anvil projection is produced.
-- If the phantom is a special anvil, it inherits that anvil's special properties (for example, the ember anvil smelts automatically).
-- All phantom anvils have a fixed fall height of 1.
+- When struck by an anvil falling from a height of at least 2 blocks, it produces several anvil phantoms in front of it; the number depends on the fall height.
+- It cannot be activated by a <ref item="anvilcraft:spectral_anvil"/>.
+- The appearance of the anvil phantoms is determined by the special anvil behind the projector (the back texture has a small "×"); by default, it produces ordinary Spectral Anvil projections.
+- If a phantom is a special anvil, it inherits that anvil's special properties (for example, the Ember Anvil smelts automatically).
+- All phantom anvils have a fixed fall height of 1 block.
