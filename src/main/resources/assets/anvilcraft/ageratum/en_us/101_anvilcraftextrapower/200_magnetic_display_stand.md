@@ -18,8 +18,8 @@ items:
 
 <recipe id="anvilcraftextrapower:magnetic_display_stand"/>
 
-# Function
+# Mechanics
 
 - Once powered, it lifts the item and rotates it on display.
 - It can only hold one item.
-- Sneak + use the scroll wheel with an empty hand to adjust its lift height; the height can also be controlled by redstone.
+- While sneaking, use the scroll wheel with an empty hand to adjust its hover height; redstone signals can also control the height.

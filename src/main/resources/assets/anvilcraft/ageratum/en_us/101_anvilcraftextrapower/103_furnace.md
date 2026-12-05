@@ -17,7 +17,7 @@ items:
 <item id="minecraft:blast_furnace"/>
 </row>
 
-# Function
+# Mechanics
 
-- Furnaces, smokers, and blast furnaces can now have the heat they produce while burning collected by the <ref item="anvilcraft:heat_collector"/> to generate power.
+- The heat produced by furnaces, smokers, and blast furnaces while they burn can now be collected by the <ref item="anvilcraft:heat_collector"/> to generate power.
 - But the output is pretty weak.
