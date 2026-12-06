@@ -36,6 +36,27 @@ public class LangHandler {
         provider.add(  "message.anvilcraftextrapower.solar_panel_too_close", "Cannot place solar panel - another panel is too close (3x3x3 area)");
         provider.add("block.anvilcraftextrapower.crate_ui", "Crate");
 
+        // 锻星砧巨构：戴森环（固定第 5 环，不嵌套；激活时隐藏默认第 4 环）
+        provider.add("screen.anvilcraft.cfa.megastructure.dyson_rings", "Dyson Rings");
+        provider.add(
+                "screen.anvilcraft.cfa.megastructure.dyson_rings.description",
+                "A swarm of rings around the star collecting light energy; material cost and output are half of a Dyson Sphere"
+        );
+        provider.add(
+                "screen.anvilcraft.cfa.megastructure.dyson_rings.usage",
+                """
+                        Requires:
+                        §b[Flu Int]§r
+                        §fPrimordial Matter: 2B/tick for 40gt §r§7(small stars only; boosts the output)§r
+                        ———————
+                        Outputs:
+                        §a[Power Grid]§r
+                        §fGenerates half of a Dyson Sphere's power based on stellar temperature and radius§r
+                        ———————
+                        Side Effects:
+                        §7None§r"""
+        );
+
         provider.add(
                 "block.anvilcraftextrapower.enchanted_generator.placement_too_close_to_another",
                 "Too close to another enchanted generator"

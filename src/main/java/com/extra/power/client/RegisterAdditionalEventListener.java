@@ -29,5 +29,7 @@ public class RegisterAdditionalEventListener {
         event.register(ModelResourceLocation.standalone(AnvilCraftExtrapower.of("block/hydroelectric_generator_axis")));
         event.register(ModelResourceLocation.standalone(AnvilCraftExtrapower.of("block/stress_generator_axis")));
         event.register(ModelResourceLocation.standalone(AnvilCraftExtrapower.of("entity/arrow")));
+        // 戴森环激活时用于隐藏第 4 环默认环的空模型
+        event.register(CfaRingModels.EMPTY_RING);
     }
 }

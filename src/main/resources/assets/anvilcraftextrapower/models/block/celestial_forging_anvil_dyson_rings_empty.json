@@ -1,0 +1,7 @@
+{
+	"credit": "AnvilCraft: Extra Power - empty placeholder (hides the default CFA ring 4)",
+	"textures": {
+		"particle": "anvilcraftextrapower:block/celestial_forging_anvil_dyson_rings"
+	},
+	"elements": []
+}

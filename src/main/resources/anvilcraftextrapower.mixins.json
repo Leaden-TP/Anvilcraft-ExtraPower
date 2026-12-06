@@ -4,9 +4,16 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AbstractArrowAccessor",
+    "AcceleratorHandlerMixin",
+    "CelestialForgingAnvilBlockEntityMixin",
+    "CfaMegastructureManagerMixin",
     "CooldownInstanceAccessor",
     "ItemCooldownsAccessor",
     "ModItemGroupsAccessor"
+  ],
+  "client": [
+    "CelestialForgingAnvilRendererMixin",
+    "CelestialForgingAnvilScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

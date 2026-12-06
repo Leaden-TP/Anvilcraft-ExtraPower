@@ -61,6 +61,7 @@ public class AnvilCraftExtrapower {
 
         ModBlockEntity.register();
         ModFluids.register(modEventBus);
+        ModMegastructures.register(modEventBus);
         ModDatagen.init();
         CreateCompat.init();
     }
