@@ -17,13 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(CelestialForgingAnvilBlockEntityRenderer.class)
 public abstract class CelestialForgingAnvilRendererMixin {
-    @Inject(method = "getRing4Model", at = @At("RETURN"), cancellable = true)
-    private void anvilcraftextrapower$hideDefaultRing4(
-            CelestialForgingAnvilBlockEntity be,
+    @Inject(method = "getRing5Model", at = @At("RETURN"), cancellable = true)
+    private void anvilcraftextrapower$hideDefaultRing5(
+            CelestialForgingAnvilBlockEntity blockEntity,
             CallbackInfoReturnable<ModelResourceLocation> cir
     ) {
-        int ring = ModMegastructures.dysonRingsRing(be);
-        if (ring >= 0 && ring != 5) {
+        int ring = ModMegastructures.dysonRingsRing(blockEntity);
+        if (ring == 6) {
             cir.setReturnValue(CfaRingModels.EMPTY_RING);
         }
     }

@@ -35,13 +35,9 @@ public final class ModMegastructures {
     public static final ResourceLocation DYSON_RINGS_ID = AnvilCraftExtrapower.of(DYSON_RINGS_NAME);
 
     /** 材料：小戴森球需要 16 个戴森球组件，戴森环取一半。 */
-    private static final int MATERIAL_COUNT = 2;
+    private static final int MATERIAL_COUNT = 4;
 
-    /** 第 4 环（小恒星）用的模型，外径约 7.98。 */
-    private static final ResourceLocation RING4_MODEL =
-            AnvilCraftExtrapower.of("block/celestial_forging_anvil_dyson_rings_ring4");
-    /** 第 5 环（大恒星）用的模型，外径约 10.0。 */
-    private static final ResourceLocation RING5_MODEL =
+    private static final ResourceLocation RING_MODEL =
             AnvilCraftExtrapower.of("block/celestial_forging_anvil_dyson_rings");
 
     public static final DeferredRegister<Megastructure> MEGASTRUCTURES =
@@ -53,8 +49,8 @@ public final class ModMegastructures {
                     .prerequisite(ModMegastructures::isOrdinaryStar)
                     .ring(context -> context.body().usesLargeStellarRings() ? 6 : 5)
                     .rotation(ModMegastructures::bodySynchronizedRotation)
-                    .model(5, RING4_MODEL)
-                    .model(6, RING5_MODEL)
+                    .model(5, RING_MODEL)
+                    .model(6, RING_MODEL)
                     .material(ModItems.DYSON_SPHERE_COMPONENT.get(), MATERIAL_COUNT)
                     .handler(() -> new DysonRingsHandler(DYSON_RINGS_NAME))
                     .auxiliary()
@@ -106,6 +102,12 @@ public final class ModMegastructures {
                 || id.equals(dev.dubhe.anvilcraft.init.ModMegastructures.DYSON_SPHERE_LARGE.getId())
                 || id.equals(dev.dubhe.anvilcraft.init.ModMegastructures.DYSON_SPHERE_BROWN_DWARF.getId());
     }
+    public static boolean isEvolution(@Nullable ResourceLocation id) {
+        if (id == null) {
+            return false;
+        }
+        return id.equals(dev.dubhe.anvilcraft.init.ModMegastructures.STELLAR_EVOLUTION_ACCELERATOR.getId());
+    }
 
     /**
      * 过滤锻星砧界面/服务端共用的重构选项列表。
@@ -125,16 +127,20 @@ public final class ModMegastructures {
     ) {
         boolean ringsActive = isDysonRingsActive(be);
         boolean spherePrimary = isDysonSphere(be.getActiveMegastructureId());
-        if (!ringsActive && !spherePrimary) {
+        boolean evolutionHere = isEvolution(be.getActiveMegastructureId());
+        if (!ringsActive && !spherePrimary && !evolutionHere) {
             return options;
         }
         List<CelestialRefactorOption> filtered = new ArrayList<>(options.size());
         for (CelestialRefactorOption option : options) {
             ResourceLocation id = option.id();
-            if (DYSON_RINGS_ID.equals(id) && (ringsActive || spherePrimary)) {
+            if (DYSON_RINGS_ID.equals(id)) {
                 continue;
             }
             if (ringsActive && isDysonSphere(id)) {
+                continue;
+            }
+            if (ringsActive && isEvolution(id)) {
                 continue;
             }
             filtered.add(option);

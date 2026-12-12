@@ -53,9 +53,17 @@ public abstract class CfaMegastructureManagerMixin {
             cir.setReturnValue(false);
             return;
         }
+        if (ModMegastructures.isEvolution(option.id()) && ModMegastructures.isDysonRingsActive(be)) {
+            cir.setReturnValue(false);
+            return;
+        }
         // 戴森球在场时也不能建戴森环
         if (ModMegastructures.DYSON_RINGS_ID.equals(option.id())
                 && ModMegastructures.isDysonSphere(be.getActiveMegastructureId())) {
+            cir.setReturnValue(false);
+        }
+        if (ModMegastructures.DYSON_RINGS_ID.equals(option.id())
+                && ModMegastructures.isEvolution(be.getActiveMegastructureId())) {
             cir.setReturnValue(false);
         }
     }
