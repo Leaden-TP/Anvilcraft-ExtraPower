@@ -18,7 +18,7 @@ items:
 
 <recipe id="anvilcraftextrapower:electromagnet"/>
 
-# Function
+# Mechanics
 
 - The Electromagnet can pick up anvils within 25 blocks.
 - The Electromagnet can attract anvils within 25 blocks above it so that they fall quickly; the bonus effects stack.

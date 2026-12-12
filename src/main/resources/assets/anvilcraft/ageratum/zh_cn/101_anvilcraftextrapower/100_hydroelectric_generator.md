@@ -1,49 +1,65 @@
 ---
 navigation:
-  title: "§3水力发电机"
+  title: "§3水轮发电机"
   icon: "anvilcraftextrapower:hydroelectric_generator"
   parent: anvilcraft_guideme:anvilcraftextrapower.md
 items:
   - anvilcraftextrapower:hydroelectric_generator
 ---
 
-# 水力发电机
+# 水轮发电机
 
 <item id="anvilcraftextrapower:hydroelectric_generator"/>
 
-- 水力发电机是一种依靠水流液面高度变化来产生电能的装置，适合建造在水流落差明显的环境中。
+- 水轮发电机依靠水流液面的高度变化产生电能，适合建造在水流落差明显的环境中
 
 # 合成
 
 <recipe id="anvilcraftextrapower:hydroelectric_generator"/>
 
-# 机制
+# 发电方式
 
-## 工作原理
+## 水流发电
 
-水力发电机每 tick 会采样其自身周围**水平 3x3 环形范围内的 8 个方块**的液面高度与流体状态，并与上一 tick 进行比较。
+- 非主要能量来源
+- 检测紧贴机器的 4 个面
+- 每个面的 3 格方块只要有 1 格**流动液体**，该面提供 4kW 能量
 
-- 每 **40 tick（2 秒）** 为一个发电周期，周期结束时结算一次发电量。
-- 只有当周围存在**流动的流体**（非水源方块）且方向判定有效时，才会产生电能。
-- 液面高度变化越大、流动面越多，则发电量越高。
+<info>
+如果仅西南角有一格流动的流体，则西面和南面各提供 4kW 能量
+</info>
 
-## 发电量计算
+<info>
+水轮发电机惯性大，发电量每秒只会变化 1kW
+</info>
 
-单个周期的发电量由以下部分组成：
+<warning>
+若四个面的水流方向**顺逆冲突**（同一周期内既有顺时针又有逆时针），则四个面都不提供能量
+</warning>
 
-- **流动面数**：3x3 环形被划分为**四个面**（北、东、南、西），每个面包含 3 个采样格。若某面内存在流动的流体，则该面计为 1 个有效流动面。
-- **液面变化量**：所有采样格在本周期内液面高度变化绝对值之和。
-- 基础公式为：`发电量 = 流动面数 × 每流动面发电系数 + 液面变化量 × 高度变化系数`
-- 以上系数均可在配置文件中调整。
+<structure id="../../structures/hydroelectric_generator_1.nbt"/>
 
-## 潮涌核心强化
+> 橙色玻璃下发电 4kW，黄色 8kW，绿色 12kW
 
-当水力发电机在激活的潮涌核心的范围内时，其发电量会获得倍数加成。加成倍率取决于潮涌核心的框架数量。
+## 液位差发电
 
-- 具体倍率数值均可在配置文件中调整。
+- 主要能量来源
+- 检测机器扇叶接触到的 8 个相邻格子
+- 每个格子内，液体的高度（level）变化越大，发电量越多
 
+<structure id="../../structures/hydroelectric_generator_2.nbt"/>
 
-## 注意事项
+> 该结构使用活塞改变液位高度，使其不断在 0 和 7 之间变化
 
-- 水力发电机需要**流动的水**（或对应流体）才能工作，静水无法产生持续变化的液面高度。
-- 若水流方向混乱（例如存在对冲水流），发电机的方向判定会失效，从而停止发电。
+<info>
+两种发电方式会一起结算，结算后的发电量默认不会超过 32kW
+</info>
+
+<info>
+最大发电量受到液体密度影响，如果液体的密度是水的 2 倍，最大发电量也会提高到 2 倍——64kW
+</info>
+
+## 潮涌核心增幅
+
+- 激活的<ref item="minecraft:conduit"/>能提升其影响范围内<ref item="anvilcraftextrapower:hydroelectric_generator"/>的发电效率
+- 完全激活的<ref item="minecraft:conduit"/>可以使发电量提升 4 倍，最大发电量提升 2.5 倍
