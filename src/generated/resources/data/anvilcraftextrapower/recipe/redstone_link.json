@@ -9,7 +9,7 @@
       "item": "minecraft:item_frame"
     },
     "P": {
-      "tag": "c:plates/iron"
+      "item": "minecraft:iron_ingot"
     },
     "R": {
       "item": "minecraft:redstone_torch"

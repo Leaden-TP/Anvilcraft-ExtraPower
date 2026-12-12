@@ -3,7 +3,7 @@
   "ingredient": {
     "item": "anvilcraftextrapower:copper_zinc_battery"
   },
-  "power": -64,
+  "power": 64,
   "result": {
   "count": 1,
   "id": "minecraft:glass_bottle"

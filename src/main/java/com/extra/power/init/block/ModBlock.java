@@ -239,13 +239,13 @@ public class ModBlock {
                         .pattern("VIR")
                         .pattern("PPP")
                         .define('V', ModItems.CIRCUIT_BOARD)
-                        .define('P', ModItemTags.IRON_PLATES)
+                        .define('P', Items.IRON_INGOT)
                         .define('G', ModItemTags.GOLD_PLATES)
                         .define('I', Items.ITEM_FRAME)
                         .define('R', Items.REDSTONE_TORCH)
                         .unlockedBy("hasbar", AnvilCraftDatagen.has(ModItems.CIRCUIT_BOARD))
                         .unlockedBy("hasr", AnvilCraftDatagen.has(Items.REDSTONE_TORCH))
-                        .unlockedBy("hasplate", AnvilCraftDatagen.has(ModItemTags.IRON_PLATES))
+                        .unlockedBy("hasplate", AnvilCraftDatagen.has(Items.IRON_INGOT))
                         .save(provider);
             })
             .register();

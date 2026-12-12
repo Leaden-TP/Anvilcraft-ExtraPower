@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:plates/iron"
+            "items": "minecraft:iron_ingot"
           }
         ]
       },
